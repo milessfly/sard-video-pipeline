@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "title": "Be kind for no reason",
+    "resolution": [720, 1280],
+    "fps": 24,
+    "style_profile": "be_kind",
+    "narration_engine": "edge",
+    "captions_style": "karaoke",
+    "bgm": "auto"
+  },
+  "scenes": [
+    {
+      "id": "s1", "duration": 4.0, "visual_type": "2d_story",
+      "assets": ["be_kind/s1"], "motion": "walk_cycle",
+      "camera": {"move": "push_in", "angle": "eye_level", "strength": 0.05},
+      "narration": "في مدينة ماطرة، وقفت سيدة حائرة أمام بالوعة ممتلئة بالماء.",
+      "voice": "ar-SA-HamedNeural", "captions": true, "bgm_mood": "warm",
+      "transition": "fade", "title": "", "extras": {}
+    },
+    {
+      "id": "s2", "duration": 5.0, "visual_type": "2d_story",
+      "assets": ["be_kind/s2"], "motion": "gesture",
+      "camera": {"move": "push_in", "angle": "eye_level", "strength": 0.05},
+      "narration": "في الحديقة، أفقدها خاتمها في النافورة، فمدّ يده ببساطة وأعادها إليها.",
+      "voice": "ar-SA-HamedNeural", "captions": true, "bgm_mood": "warm",
+      "transition": "fade", "title": "", "extras": {}
+    },
+    {
+      "id": "s3", "duration": 3.0, "visual_type": "2d_story",
+      "assets": ["be_kind/s3"], "motion": "gesture",
+      "camera": {"move": "static", "angle": "eye_level", "strength": 0.05},
+      "narration": "عند التاكسي، علِق ربطة عنق أحد الركاب، فأطلقها بابتسامة قبل الإقلاع.",
+      "voice": "ar-SA-HamedNeural", "captions": true, "bgm_mood": "warm",
+      "transition": "fade", "title": "", "extras": {}
+    },
+    {
+      "id": "s4", "duration": 3.0, "visual_type": "2d_story",
+      "assets": ["be_kind/s4"], "motion": "gesture",
+      "camera": {"move": "push_in", "angle": "eye_level", "strength": 0.05},
+      "narration": "زائر تائه يسأل عن الطريق، فرسم له خريطة وأهداه مظلته.",
+      "voice": "ar-SA-HamedNeural", "captions": true, "bgm_mood": "warm",
+      "transition": "fade", "title": "", "extras": {}
+    },
+    {
+      "id": "s5", "duration": 3.0, "visual_type": "2d_story",
+      "assets": ["be_kind/s5"], "motion": "gesture",
+      "camera": {"move": "pan_right", "angle": "eye_level", "strength": 0.05},
+      "narration": "سرقت الريح قميصاً من الحبل، فأمسكه في الهواء وأعاده إلى مكانِه.",
+      "voice": "ar-SA-HamedNeural", "captions": true, "bgm_mood": "warm",
+      "transition": "fade", "title": "", "extras": {}
+    },
+    {
+      "id": "s6", "duration": 4.0, "visual_type": "2d_story",
+      "assets": ["be_kind/s6"], "motion": "transform",
+      "camera": {"move": "orbit", "angle": "eye_level", "strength": 0.05},
+      "narration": "كلب صغير أراد فقط أن يرحّب، ففكّ حبله ولعب معه كصديق قديم.",
+      "voice": "ar-SA-HamedNeural", "captions": true, "bgm_mood": "warm",
+      "transition": "fade", "title": "", "extras": {}
+    },
+    {
+      "id": "s7", "duration": 2.0, "visual_type": "2d_story",
+      "assets": ["be_kind/s7"], "motion": "static",
+      "camera": {"move": "push_in", "angle": "eye_level", "strength": 0.05},
+      "narration": "في النهاية، غروب واحد، وفنجانان، ولطف بلا سبب.",
+      "voice": "ar-SA-HamedNeural", "captions": true, "bgm_mood": "warm",
+      "transition": "fade", "title": "", "extras": {}
+    }
+  ]
+}

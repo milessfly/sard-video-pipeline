@@ -1,0 +1,92 @@
+{
+  "_comment": "ComfyUI API-format workflow: AnimateDiff v1.5 + IP-Adapter (character consistency from input/character_ref.png) + VHS_VideoCombine. Tokens __PROMPT__/__FRAMES__/__FPS__/__WIDTH__/__HEIGHT__/__SEED__ are string-replaced by comfyui_client.py. Node packs required on the GPU host: ComfyUI-AnimateDiff-Evolved, ComfyUI_IPAdapter_plus, ComfyUI-VideoHelperSuite.",
+  "4": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {"ckpt_name": "v1-5-pruned-emaonly.safetensors"}
+  },
+  "5": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {"width": 512, "height": 896, "batch_size": 1}
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {"text": "__PROMPT__", "clip": ["4", 1]}
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {"text": "low quality, blurry, watermark, deformed hands, extra limbs, jpeg artifacts, flicker", "clip": ["4", 1]}
+  },
+  "10": {
+    "class_type": "ADE_AnimateDiffLoaderGen1",
+    "inputs": {
+      "model": ["4", 0],
+      "model_name": "mm_sd_v15_v2.ckpt",
+      "unet_width": 512,
+      "unet_height": 512,
+      "video_length": "__FRAMES__",
+      "context_length": 16,
+      "stride": 1,
+      "overlap": 4,
+      "beta_schedule": "sqrt_linear"
+    }
+  },
+  "11": {
+    "class_type": "IPAdapterModelLoader",
+    "inputs": {"ipadapter_file": "ip-adapter_sd15.safetensors"}
+  },
+  "12": {
+    "class_type": "IPAdapterAdvanced",
+    "inputs": {
+      "model": ["10", 0],
+      "ipadapter": ["11", 0],
+      "image": ["20", 0],
+      "clip_vision": ["21", 0],
+      "weight": 0.85,
+      "weight_type": "standard",
+      "start_at": 0.0,
+      "end_at": 1.0
+    }
+  },
+  "20": {
+    "class_type": "LoadImage",
+    "inputs": {"image": "character_ref.png"}
+  },
+  "21": {
+    "class_type": "CLIPVisionLoader",
+    "inputs": {"clip_name": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors"}
+  },
+  "3": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": "__SEED__",
+      "steps": 25,
+      "cfg": 7.5,
+      "sampler_name": "euler",
+      "scheduler": "normal",
+      "denoise": 1.0,
+      "model": ["12", 0],
+      "positive": ["6", 0],
+      "negative": ["7", 0],
+      "latent_image": ["5", 0]
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {"samples": ["3", 0], "vae": ["4", 2]}
+  },
+  "9": {
+    "class_type": "VHS_VideoCombine",
+    "inputs": {
+      "images": ["8", 0],
+      "frame_rate": "__FPS__",
+      "loop_count": 0,
+      "filename_prefix": "sard_2d_story",
+      "format": "video/h264-mp4",
+      "pix_fmt": "yuv420p",
+      "crf": 18,
+      "save_metadata": true,
+      "pingpong": false,
+      "save_output": true
+    }
+  }
+}
